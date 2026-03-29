@@ -3,92 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mein Portfolio</title>
+    <title>ShopNow E-Commerce</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header class="site-header">
-        <div class="container header-inner">
-            <div>
-                <h1>Paul Mustermann</h1>
-                <p class="tagline">Webentwickler • UI/UX • JavaScript</p>
+        <div class="container header-top">
+            <h1>ShopNow</h1>
+            <div class="header right">
+                <button id="themeToggle" aria-label="Dark Mode umschalten">🌙</button>
+                <button id="cartToggle" class="cart-btn" aria-label="Warenkorb öffnen">
+                    🛒 <span id="cartCount">0</span>
+                </button>
             </div>
-            <button id="themeToggle" aria-label="Dark Mode umschalten">🌙</button>
         </div>
         <nav class="site-nav" aria-label="Hauptnavigation">
-            <a href="#about">Über mich</a>
-            <a href="#projects">Projekte</a>
-            <a href="#skills">Skills</a>
-            <a href="#contact">Kontakt</a>
+            <a href="#products">Produkte</a>
+            <a href="#features">Features</a>
+            <a href="#testimonials">Bewertungen</a>
+            <a href="#footer">Kontakt</a>
         </nav>
     </header>
 
     <main class="container">
-        <section id="about" class="section intro">
-            <h2>Über mich</h2>
-            <p>Ich bin ein leidenschaftlicher Entwickler mit Fokus auf responsive Webanwendungen, barrierefreie Interfaces und performante Frontend-Lösungen.</p>
-            <ul class="facts">
-                <li>5+ Jahre Erfahrung</li>
-                <li>React, Vue, Node.js</li>
-                <li>Agile Entwicklung</li>
-            </ul>
+        <section class="hero section hero-shop">
+            <div>
+                <h2>Dein moderne Online-Shop</h2>
+                <p>Wähle Produkte, lege sie in den Warenkorb und schließe den Kauf direkt ab.</p>
+                <div class="actions">
+                    <button class="btn" onclick="document.getElementById('productSearch').focus()">Jetzt entdecken</button>
+                    <a class="btn btn-outline" href="#features">Warum ShopNow?</a>
+                </div>
+            </div>
+            <img src="https://via.placeholder.com/450x350?text=Shop+Bild" alt="E-Commerce Illustration">
         </section>
 
-        <section id="projects" class="section projects">
-            <h2>Projekte</h2>
-            <div class="project-grid">
-                <article class="project-card">
-                    <h3>Projekt 1</h3>
-                    <p>Responsive E-Commerce Plattform mit Warenkorb und Zahlungsintegration.</p>
-                    <div class="tags"><span>React</span><span>Node.js</span><span>Stripe</span></div>
-                    <a href="#" class="btn">Ansehen</a>
-                </article>
-                <article class="project-card">
-                    <h3>Projekt 2</h3>
-                    <p>Interaktive Visualisierung von Daten mithilfe von D3.js und Canvas.</p>
-                    <div class="tags"><span>D3.js</span><span>SVG</span><span>Performance</span></div>
-                    <a href="#" class="btn">Ansehen</a>
-                </article>
-                <article class="project-card">
-                    <h3>Projekt 3</h3>
-                    <p>Team-Tool für Aufgabenmanagement mit Echtzeit-Chat und WebSocket.</p>
-                    <div class="tags"><span>Vue</span><span>Firebase</span><span>PWA</span></div>
-                    <a href="#" class="btn">Ansehen</a>
-                </article>
+        <section id="features" class="section">
+            <h2>Features</h2>
+            <div class="feature-grid">
+                <article><h3>Schnelle Suche</h3><p>Filter und Suche in Echtzeit. Finde, was du brauchst.</p></article>
+                <article><h3>Mobiles Design</h3><p>Optimiert für Smartphones, Tablets und Desktop.</p></article>
+                <article><h3>Dark Mode</h3><p>Ein Klick für hell/dunkel & angenehmes Shopping.</p></article>
+                <article><h3>Live-Warenkorb</h3><p>Produkt, Menge und Preis im Überblick.</p></article>
             </div>
         </section>
 
-        <section id="skills" class="section skills">
-            <h2>Skills</h2>
-            <div class="skill-grid">
-                <div><strong>Frontend</strong><p>HTML5, CSS3, JS, React, Vue</p></div>
-                <div><strong>Backend</strong><p>Node.js, Express, MongoDB, PostgreSQL</p></div>
-                <div><strong>Tools</strong><p>Git, Docker, Webpack, Tailwind</p></div>
-                <div><strong>Design</strong><p>Figma, Accessibility, UX</p></div>
+        <section id="products" class="section">
+            <h2>Produkte</h2>
+            <div class="product-toolbar">
+                <input type="search" id="productSearch" placeholder="Produkt suchen..." aria-label="Produkt suchen">
+                <select id="categoryFilter" aria-label="Kategorie auswählen">
+                    <option value="all">Alle Kategorien</option>
+                    <option value="tech">Tech</option>
+                    <option value="home">Wohnen</option>
+                    <option value="outdoor">Outdoor</option>
+                </select>
             </div>
+            <div id="productGrid" class="product-grid"></div>
         </section>
 
-        <section id="contact" class="section contact">
-            <h2>Kontakt</h2>
-            <p>Schreibe mir eine Nachricht, ich antworte innerhalb von 24h.</p>
-            <form id="contactForm" action="#" method="post" novalidate>
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" required>
-
-                <label for="email">E-Mail</label>
-                <input type="email" id="email" name="email" required>
-
-                <label for="message">Nachricht</label>
-                <textarea id="message" name="message" rows="4" required></textarea>
-
-                <button type="submit" class="btn">Senden</button>
-                <p id="formFeedback" class="feedback" role="status" aria-live="polite"></p>
-            </form>
+        <section id="testimonials" class="section">
+            <h2>Unsere Kunden lieben uns</h2>
+            <blockquote>
+                "Super schneller Checkout und tolle Produktpalette. Kaufe hier immer wieder ein!" - Lena
+            </blockquote>
+            <blockquote>
+                "Einfaches Interface und zuverlässiger Versand. 5 Sterne." - Jonas
+            </blockquote>
         </section>
     </main>
 
-    <footer class="site-footer">
-        <p>© 2026 Max Mustermann — <a href="mailto:meinname@gmail.com">E-Mail</a> — <a href="#" target="_blank" rel="noopener">GitHub</a></p>
+    <aside id="cartPanel" class="cart-panel" aria-label="Warenkorb">
+        <header>
+            <h3>Warenkorb</h3>
+            <button id="cartClose" aria-label="Warenkorb schließen">✕</button>
+        </header>
+        <div id="cartItems" class="cart-items"></div>
+        <footer class="cart-footer">
+            <div>Gesamt: <strong id="cartTotal">0,00 €</strong></div>
+            <button id="checkoutBtn" class="btn" disabled>Zur Kasse</button>
+        </footer>
+    </aside>
+
+    <div id="cartOverlay" class="overlay" hidden></div>
+
+    <footer id="footer" class="site-footer">
+        <div class="container">
+            <p>© 2026 ShopNow | Kundenservice: <a href="mailto:support@shopnow.de">support@shopnow.de</a></p>
+        </div>
     </footer>
 
     <script src="script.js"></script>
